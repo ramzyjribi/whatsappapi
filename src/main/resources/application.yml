@@ -1,0 +1,70 @@
+logging:
+  level:
+    ROOT: INFO
+    org.hibernate.SQL: INFO
+    fr.codecake.whatsappclone: INFO
+
+spring:
+  application:
+    name: Whatsappclone Backend
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://dpg-d5d973ggjchc73difbh0-a.oregon-postgres.render.com:5432/whatsappdb_fmkg
+    username: ramzi
+    password: cPpZ6xddEE0ujRdJJrjTHeNvI32dpGjX
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      auto-commit: false
+      pool-name: Hikari
+    type: com.zaxxer.hikari.HikariDataSource
+  data:
+    jpa:
+      repositories:
+        bootstrap-mode: deferred
+  jpa:
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+          batch_size: 25
+        query:
+          fail_on_pagination_over_collection_fetch: true
+          in_clause_parameter_padding: true
+        generate_statistics: false
+        order_updates: true
+        connection:
+          provider_disables_autocommit: true
+        order_inserts: true
+        default_schema: public
+    hibernate:
+      ddl-auto: none
+      naming:
+        implicit-strategy: org.springframework.boot.orm.jpa.hibernate.SpringImplicitNamingStrategy
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+    open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/master.xml
+    default-schema: public
+    contexts: dev
+#    drop-first: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://euc1.auth.ac/auth/realms/whatsapp-clone
+  devtools:
+    restart:
+      enabled: false
+    livereload:
+      enabled: false
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+server:
+  port: 8080
+
